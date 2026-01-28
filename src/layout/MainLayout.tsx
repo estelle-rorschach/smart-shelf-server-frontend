@@ -43,17 +43,32 @@ interface MainLayoutProps {
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       {/* Header */}
-     <HeaderBar/>
+      <HeaderBar />
 
       {/* Main Content */}
-      <main className="flex-grow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          mt: '64px',
+          p: { xs: 1, sm: 2, md: 3 },
+          width: '100%',
+          maxWidth: '100%',
+          overflow: 'hidden',
+        }}
+      >
+        <Container
+          maxWidth="xl"
+          sx={{
+            px: { xs: 1, sm: 2, md: 3 },
+          }}
+        >
           {children || <Outlet />}
-        </div>
-      </main>
-    </div>
+        </Container>
+      </Box>
+    </Box>
   );
 };
 
